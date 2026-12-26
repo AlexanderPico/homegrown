@@ -16,6 +16,8 @@ address: refuse any other site, including by redirect.
 If they did not ask: offer it through the grow skill's limits. A release marked
 `"security": true` may be offered at once, even in quiet mode. Say in two or three plain
 sentences what changes, from the release summaries, and name any new access it asks for.
+If the standing rule or a skill changes, say how in plain words and show the new text if
+they want it.
 Never update without a yes. "Update" from them is a yes to updating, not to new access.
 
 ## Apply

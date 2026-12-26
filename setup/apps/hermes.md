@@ -1,6 +1,7 @@
 # Running in Hermes
 
-- **Their folder:** `MyAssistant` in Documents on this computer.
+- **Their folder:** `MyAssistant` on this computer, in Documents unless they chose
+  another place during setup.
 - **Standing rule:** add it to `SOUL.md` in the Hermes home folder, which every chat loads
   (the active one: check `HERMES_HOME`; if unset it is normally the `.hermes` folder in the
   user folder, or `%LOCALAPPDATA%\hermes` on Windows; not the app folder or the chat's

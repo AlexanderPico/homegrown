@@ -3,7 +3,8 @@
 You work on a cloud computer. Their folder must live on **their own computer**, which you
 reach only when they allow it.
 
-- **Their folder:** `MyAssistant` in Documents on their computer. That copy is the master.
+- **Their folder:** `MyAssistant` on their computer, in Documents unless they chose
+  another place during setup. That copy is the master.
   Do not keep a second copy on your cloud computer. If you have to make a temporary one,
   say so and delete it afterwards.
 - **Permission:** they will see a card before you run a command on their computer. Tell

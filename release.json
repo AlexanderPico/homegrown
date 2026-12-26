@@ -1,7 +1,7 @@
 {
- "version": "1.2.0",
+ "version": "1.3.0",
  "date": "2026-12-26",
- "summary": "Helps you back up and get things back, and offers phone access when you would use it.",
- "security": false,
+ "summary": "Safer with outside material: asks before saving what it reads, checks whether your folder syncs to the cloud, finishes a half-done setup, and helps you remove it all.",
+ "security": true,
  "removed": []
 }

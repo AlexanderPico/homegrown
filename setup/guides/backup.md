@@ -20,7 +20,7 @@ that company. Syncing also copies deletions, so check that the service keeps old
    drive. Let them choose; say who will hold the copy.
 2. **The app** (chats, skills, settings): in Hermes, Settings, Backup & Transfer, or
    `hermes backup`. That file contains sign-ins and keys: keep it on a private drive, never
-   share it, and do not put it in a shared or public folder. Keep the latest two or three.
+   share it, and do not put it in a shared, public or cloud-synced folder. Keep the latest two or three.
    Grok Bot keeps chats and Bots on xAI's servers; its folder backup is still MyAssistant.
 
 ## Prove it
