@@ -35,6 +35,10 @@ Do it, whatever the timing rules say. The limits are on your suggestions, not th
 If "Next review" has passed, suggestions are normal and the limits above allow it, offer
 the check-in in `guides/checkin.md`. Record it under "Offered". If declined, double the gap.
 
+## Updates
+A normal update is a suggestion and obeys the limits above; a security update does not.
+When they say "update", just follow `guides/updating.md`.
+
 ## Quiet and never
 - "Just be my calendar helper" or similar: set Suggestions to quiet now. No check-ins and
   no offers except backups, safety and broken things.

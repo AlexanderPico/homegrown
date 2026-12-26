@@ -22,7 +22,7 @@ const QUESTIONS = {
     rec: 'hermes',
     why: a => a.os === 'intel' || a.os === 'oldwin'
       ? 'Hermes Desktop does not support this computer, so Grok Bot is the better try here.'
-      : 'It runs on your own computer, is free and open source, and lets you change AI companies without moving house.',
+      : 'It runs on your own computer, is free and open source, and lets you switch AI providers without starting over.',
     options: () => [
       ['hermes', 'Hermes', 'Runs on your computer. You choose the AI.'],
       ['grokbot', 'Grok Bot', 'Runs in xAI\'s cloud. Nothing to maintain; needs a Grok or X plan.']
@@ -60,7 +60,23 @@ const HERMES = {
     <p>Then run <code>hermes desktop</code> for the app window.</p>`
 };
 
-const claudeNote = `<p class="warn"><strong>Claude's rules for outside apps are unsettled.</strong> Signing in with your Claude plan needs a terminal command, Anthropic says plan sign-in is meant for its own apps, and it may charge extra or stop working.</p>`;
+const CLAUDE_INSTALL = os => os === 'win'
+  ? '<p>Open <strong>PowerShell</strong> from the Start menu, paste this and press Enter:</p>' + copy('irm https://claude.ai/install.ps1 | iex')
+  : '<p>Open <strong>Terminal</strong> (on a Mac, search for it with Spotlight), paste this and press Return:</p>' + copy('curl -fsSL https://claude.ai/install.sh | bash');
+
+const claude = os => `<p>Your Claude Pro or Max plan can power Hermes, within your plan's usage limits. You do not need an API key. In Claude's settings on the web, check that <strong>extra usage</strong> is off if you do not want charges beyond your plan.</p>
+  <p class="warn">Anthropic has changed its rules for outside apps more than once, and some people have had requests refused. If that happens, your files are unaffected and you can switch.</p>
+  <h3>First choice: connect through Claude's own program</h3>
+  <ol>
+    <li>On Hermes' sign-in screen, choose <strong>I'll choose a provider later</strong>.</li>
+    <li>Install Claude Code, Anthropic's program. ${CLAUDE_INSTALL(os)}</li>
+    <li>In Hermes, open <strong>Capabilities</strong>, then <strong>Plugins</strong>. Find <strong>claude-subscription-directsdk</strong> (made by Nous, marked experimental), install and enable it.</li>
+    <li>In Hermes' provider settings choose <strong>Sign in with Claude</strong>, then pick a Claude model.</li>
+  </ol>
+  <details><summary>If that is refused: Hermes' own Claude sign-in</summary>
+    <p>This is the connection the author has used on Pro and Max. In the terminal, run the line below, sign in, then pick a Claude model in Hermes.</p>${copy('hermes auth add anthropic')}
+    <p><small>Hermes may label a Claude option as needing extra usage credits. On the author's Max plan it has run on plan limits with extra usage off. If your computer cannot find <code>hermes</code>, choose another subscription.</small></p>
+  </details>`;
 
 const HERMES_SUB = {
   chatgpt: `<p class="warn"><strong>Do this first:</strong> in ChatGPT, open Settings, then Security, and turn on <strong>device code login</strong>. Without it the sign-in may fail.</p>
@@ -68,10 +84,8 @@ const HERMES_SUB = {
     <p><small>If a chat fails with "model is not supported", pick a different model from the list.</small></p>`,
   grok: `<p>In Hermes, choose <strong>xAI Grok</strong> (look under <em>Other providers</em> if you don't see it). A browser page opens; sign in and approve.</p>
     <p><small>If sign-in works but chats fail with error 403, your plan level may not include this kind of access.</small></p>`,
-  claudemax: claudeNote + `<p>The supported route is an API key. Max plans include <a href="https://support.claude.com/en/articles/17154008">$100 of API credit each month</a>, which you claim by linking a Claude Console account (eligibility rules apply). It is separate from your normal plan limits and can run out with heavy use.</p>
-    <p>Create a key, then in Hermes open <strong>Settings</strong>, <strong>Providers</strong>, <strong>API keys</strong>, add it for Anthropic and pick a Claude model. Never paste a key into a chat.</p>`,
-  claudepro: claudeNote + `<p>Claude Pro has no included API credit. An Anthropic API key is billed separately, per use. If you have another subscription, pick that instead.</p>
-    <p>With a key: in Hermes open <strong>Settings</strong>, <strong>Providers</strong>, <strong>API keys</strong>. Never paste a key into a chat.</p>`,
+  claudemax: claude,
+  claudepro: claude,
   none: `<p>Hermes offers its own account, <strong>Nous Portal</strong>, which is the first choice on the sign-in screen (it may read <strong>Nous · free tier</strong>). There is a free allowance and paid plans. <a href="https://portal.nousresearch.com">See current plans</a>.</p>
     <p>You can switch to another subscription later and keep your files.</p>`
 };
@@ -86,6 +100,8 @@ const PERM = {
   mac: '<p><small>Your Mac may ask to let the app use Downloads and Documents; allow those. If you said no earlier: System Settings, Privacy &amp; Security, Files and Folders. It does not need Full Disk Access.</small></p>'
 };
 
+const WHO = { chatgpt: 'OpenAI', grok: 'xAI', claudemax: 'Anthropic', claudepro: 'Anthropic', none: 'Nous and the company whose model you pick' };
+
 function steps(a) {
   const unzip = a.os === 'win' || a.os === 'oldwin' ? 'Right-click it and choose <strong>Extract All</strong>.'
     : a.os === 'linux' ? 'Unpack it.' : 'Double-click it if your Mac has not already unpacked it.';
@@ -95,7 +111,7 @@ function steps(a) {
     : `<p>${btn('https://grok.com/product/bot', 'Get Grok Bot')}</p><p>Download the app for your computer and open it.</p>`;
   const start = hermes
     ? [['Download the setup folder', `<p>${zip}</p><p>Leave it in your Downloads folder. ${unzip}</p>`],
-       ['Say hello', `<p class="warn">Anything the assistant reads can be sent to your AI company. Point it only at files you are happy to share.</p>
+       ['Say hello', `<p class="warn">To answer you, the assistant sends what it reads to ${WHO[a.sub]}. Point it only at files you are happy to share.</p>
           <p>Start a new chat, paste this and send:</p>${copy('I\'m new here and not technical. Please find START.md in the "homegrown-setup" folder in my Downloads (it may be one folder deeper), read it, and follow it.')}
           <p>Hermes does <em>not</em> ask before every action. Press stop if it goes somewhere you did not expect.</p>${PERM[a.os] || ''}`]]
     : [['Download the setup folder', `<p>${zip}</p><p>Keep the ZIP in your Downloads folder.</p>`],
@@ -105,11 +121,11 @@ function steps(a) {
   if (!hermes && a.sub === 'none') return [['Get a plan first', GROK_SUB.none]];
   return [
     ['Install the app', install],
-    ['Sign in', (hermes ? HERMES_SUB : GROK_SUB)[a.sub]],
+    ['Sign in', hermes && a.sub.startsWith('claude') ? claude(a.os) : (hermes ? HERMES_SUB : GROK_SUB)[a.sub]],
     ...start,
     ['That is enough for day one', `<p>The first session is about ten minutes: a short chat, one real piece of help, then an offer to remember it. No imports, calendar or email.</p>
       <p>To check the memory, add a line to <code>MyAssistant/GOALS.md</code> yourself, start a fresh chat and ask:</p>${copy('What am I working on?')}
-      <p>Later, it suggests things when they look useful for how you actually use it. You can say "not now", "never", or "just be my calendar helper".</p>`]
+      <p>Later, it suggests things when they look useful for how you actually use it. You can say "not now", "never", or "just be my calendar helper". Say "update" any time to get the latest version of the setup.</p>`]
   ];
 }
 

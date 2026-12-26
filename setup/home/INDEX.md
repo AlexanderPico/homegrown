@@ -15,4 +15,5 @@ The assistant reads this first. One line per file, saying when to open it.
 | guides/options.md | Deciding what could help next |
 | guides/checkin.md | Doing a review |
 | guides/specialists.md | One job might deserve its own assistant |
+| guides/updating.md | They say "update", or a weekly check is due |
 | guides/switching.md, guides/troubleshooting.md | Changing subscription or app, or something broke |

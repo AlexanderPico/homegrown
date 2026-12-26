@@ -14,9 +14,14 @@ You do not need a GitHub account or any technical background.
 - An assistant that keeps going: it notices repeated work and suggests a skill, an import, a
   reminder or a specialist when that would help, and takes "not now" or "never" for an answer
 
+## Updates
+Say "update" to your assistant. It also checks about once a week and asks before changing
+anything. It works out which version you have, applies each step up to the latest, keeps a
+backup, and leaves your own notes alone.
+
 ## What stays on your computer, and what does not
-Your folder lives on your computer. Anything the assistant reads can be sent to the company
-that runs the model. With Grok Bot, the app, its conversations and uploads are on xAI's servers.
+Your folder lives on your computer. Anything the assistant reads is sent to the company that
+runs the AI model, so it can answer. With Grok Bot, the app, its conversations and uploads are on xAI's servers.
 Do not put anything in the folder that you would not want sent.
 
 ## For technical people

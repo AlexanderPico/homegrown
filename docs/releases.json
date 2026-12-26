@@ -1,0 +1,30 @@
+{
+ "latest": "1.0.0",
+ "releases": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-26",
+   "summary": "First numbered release: short first session, gradual suggestions, and updates on request.",
+   "security": false,
+   "removed": [],
+   "notes": "updates/1.0.0.md",
+   "zip": "versions/homegrown-setup-1.0.0.zip",
+   "files": {
+    "apps/grokbot.md": "bf4a922351af03d47104b526a8c72b2deeea048c53defc30ee100a524b05c011",
+    "apps/hermes.md": "9343b093bdea8278ca11f0ec7f165e811a37dc89ebaaa9e58c3c50c77bdf22ef",
+    "guides/backfill.md": "036cf260a601ca466925606375feb87b55f248f858a331b8b849b146f0327086",
+    "guides/checkin.md": "ff4bf9ce8ec6dcb00dc4e7bd2d250c296b7f6f0d8ec9f8fb55b508b5c0ab3e1f",
+    "guides/interview.md": "d834c72efad82c891230c9e155b90da821cff4a83e19f9352acb77cee5bb537a",
+    "guides/options.md": "4298deef5dbe3571a2cb50b30c87f5ebfe8a9affdd16e6e06a772660c69991a1",
+    "guides/specialists.md": "2144fb665151de506a3f4aa40870def3ec24d05f7e695ab3c77360b0bc0d4db0",
+    "guides/standing-rule.md": "311f87d3af8beb5788a19394faf1ee7aa27ee7bc1294eb2841ef479e17bb4bde",
+    "guides/switching.md": "9de018de8ff05ca301af6cab8dd091d6468689ad330bdca54469da77e9525beb",
+    "guides/troubleshooting.md": "c7dc5ee29887a8bbb60d4904ddb7f008b3b12a250ae2aef5856d4bd04d5a6d78",
+    "guides/updating.md": "658b6ff787fb306ce9686891c27f3af2b07e0fa2e1cbf655d1f6f1a3f8aff5ef",
+    "skills/grow/SKILL.md": "cbc68814a5f7441a1f116b2743d1394425c3584613e21ad5fc056899ea9f7a44",
+    "skills/personal-record/SKILL.md": "5963da85e3100b097790225e2750b020879ef09284791a2d0d4369e8f509d3d8",
+    "skills/tidy-up/SKILL.md": "a24b12fe529297ac8600df5390aaf1e5b3a3d5c46d69a16ff42e9276e19b0b73"
+   }
+  }
+ ]
+}

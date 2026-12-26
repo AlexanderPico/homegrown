@@ -1,6 +1,6 @@
 # Bringing in past material
 
-First tell them: anything you read can be sent to their AI company, before anything is
+First tell them: anything you read is sent to the company that runs the AI model, even before anything is
 saved. Suggest they remove private details first.
 
 Keep the queue in BACKFILL.md. One source at a time, when it would help with what they are
