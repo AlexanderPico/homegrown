@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homegrown: your own AI assistant</title>
+<meta name="description" content="Set up a personal AI assistant that learns who you are, in files on your own computer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <p class="tag">Early preview</p>
+  <h1>Grow your own AI assistant</h1>
+  <p class="lede">It learns who you are and what you are working on, and keeps that in ordinary files on your own computer. Change subscriptions later without starting over.</p>
+</header>
+
+<form id="pick">
+  <fieldset>
+    <legend>1. Your computer</legend>
+    <label><input type="radio" name="os" value="mac"><span>Mac <small>Apple chip (M1 or newer), macOS 13 or newer</small></span></label>
+    <label><input type="radio" name="os" value="win"><span>Windows 11 <small>version 22H2 or newer</small></span></label>
+    <label><input type="radio" name="os" value="linux"><span>Linux <small>uses the terminal</small></span></label>
+    <label><input type="radio" name="os" value="other"><span>Something else <small>older Mac or Windows, tablet, not sure</small></span></label>
+  </fieldset>
+  <fieldset>
+    <legend>2. Your AI subscription</legend>
+    <label><input type="radio" name="sub" value="chatgpt"><span>ChatGPT <small>Plus or Pro</small></span></label>
+    <label><input type="radio" name="sub" value="grok"><span>Grok <small>SuperGrok or X Premium+</small></span></label>
+    <label><input type="radio" name="sub" value="claudemax"><span>Claude Max</span></label>
+    <label><input type="radio" name="sub" value="claudepro"><span>Claude Pro</span></label>
+    <label><input type="radio" name="sub" value="none"><span>None of these <small>or not sure</small></span></label>
+  </fieldset>
+</form>
+
+<section id="guide" aria-live="polite"><p class="hint">Choose one of each to see your steps.</p></section>
+
+<footer>
+  <p><strong>Privacy:</strong> your files stay on your computer, but anything the assistant reads can be sent to the company whose model you use. This page collects nothing.</p>
+  <p><a href="https://github.com/AlexanderPico/homegrown">Source and feedback</a>. Not affiliated with Nous Research, OpenAI, xAI or Anthropic. On December 26, 2026 we checked the download links and the plan notes against Hermes' site and source. The steps have not been tried on a clean computer.</p>
+</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
