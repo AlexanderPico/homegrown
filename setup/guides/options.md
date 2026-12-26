@@ -14,6 +14,7 @@ what it needs access to, and how to undo it.
 | Email, read only | They keep pasting emails in | second week | Email access; higher risk, say so |
 | Scheduled reminder or task | Same request on a rhythm, three times | second week | Permission to run unattended |
 | Obsidian (free note reader) | They want to browse or edit notes, or there are more than about ten | second week | Install from https://obsidian.md/download, open the folder as a vault |
+| Local AI for routine work | Usage limits hit twice, pay-per-use adding up, or a privacy need | second week | See machine.md; large download |
 | Specialist assistant | See specialists.md | first month | A second Bot |
 
 Do not suggest something just because time has passed. If there is nothing to suggest,

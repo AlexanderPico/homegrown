@@ -102,6 +102,22 @@ const PERM = {
 
 const WHO = { chatgpt: 'OpenAI', grok: 'xAI', claudemax: 'Anthropic', claudepro: 'Anthropic', none: 'Nous and the company whose model you pick' };
 
+const FIND_SPACE = {
+  mac: 'Click the Apple menu, then <strong>System Settings</strong>, <strong>General</strong>, <strong>Storage</strong>.',
+  intel: 'Click the Apple menu, then <strong>System Settings</strong>, <strong>General</strong>, <strong>Storage</strong>. On older Macs: Apple menu, <strong>About This Mac</strong>, <strong>Storage</strong>.',
+  win: 'Open <strong>Settings</strong>, then <strong>System</strong>, then <strong>Storage</strong>.',
+  oldwin: 'Open <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>, or open File Explorer and click <strong>This PC</strong>.',
+  linux: 'Open a terminal, run <code>df -h ~</code> and read the <strong>Avail</strong> column.'
+};
+
+function space(a) {
+  const need = a.app === 'hermes'
+    ? `<p><strong>Have at least 10 GB free; 20 GB or more is comfortable.</strong> On a Mac, Hermes is a 0.9 GB download and takes about 2.4 GB installed, and it adds more as you use it.</p>
+       <p>Your own notes stay small. Chat history and imported material grow with use, and very heavy use can reach tens of GB. Running AI on your own computer, which is optional and later, needs much more.</p>`
+    : `<p>Grok Bot does its work in the cloud, so it needs much less room than Hermes. We have not measured the app. Keep a few GB free.</p>`;
+  return `<p>${FIND_SPACE[a.os]}</p>${need}<p><small>These are estimates. The assistant can keep watch on space for you, if you let it.</small></p>`;
+}
+
 function steps(a) {
   const unzip = a.os === 'win' || a.os === 'oldwin' ? 'Right-click it and choose <strong>Extract All</strong>.'
     : a.os === 'linux' ? 'Unpack it.' : 'Double-click it if your Mac has not already unpacked it.';
@@ -120,6 +136,7 @@ function steps(a) {
           <p>When a card asks to run something on your computer, choose <strong>Allow once</strong>. "Always allow" would apply to every Bot.</p><p><small>If attaching the ZIP does not work, unpack it in Downloads and ask the Bot to read START.md there.</small></p>${PERM[a.os] || ''}`]];
   if (!hermes && a.sub === 'none') return [['Get a plan first', GROK_SUB.none]];
   return [
+    ['Check your free space', space(a)],
     ['Install the app', install],
     ['Sign in', hermes && a.sub.startsWith('claude') ? claude(a.os) : (hermes ? HERMES_SUB : GROK_SUB)[a.sub]],
     ...start,

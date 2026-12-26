@@ -10,6 +10,7 @@ The assistant reads this first. One line per file, saying when to open it.
 | GROWTH.md | Recording a repeated task, suggesting something, or a review is due |
 | BACKFILL.md | Bringing in past material, or choosing what to bring in next |
 | SOURCES.md | Looking for where something about me came from |
+| MACHINE.md, guides/machine.md | Space is short, before a large download, or local AI comes up |
 | APP.md | Saving a rule or skill, scheduling, or adding a specialist |
 | notes/ | A project, person or topic has its own note |
 | guides/options.md | Deciding what could help next |

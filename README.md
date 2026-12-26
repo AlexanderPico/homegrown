@@ -11,6 +11,8 @@ You do not need a GitHub account or any technical background.
 - A choice of app: [Hermes](https://hermesagent.com) on your computer, or Grok Bot in xAI's cloud
 - A ten-minute first session: a short chat, one real piece of help, then an offer to remember it
 - A `MyAssistant` folder of plain text files on your computer: about you, your goals, your decisions
+- Care for your computer: it watches disk space if you allow it, and raises local AI only when
+  your computer can handle it and it would help
 - An assistant that keeps going: it notices repeated work and suggests a skill, an import, a
   reminder or a specialist when that would help, and takes "not now" or "never" for an answer
 

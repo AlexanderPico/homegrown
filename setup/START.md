@@ -37,6 +37,7 @@ Before asking, say all of this plainly:
 - "I can keep what I learned in a folder of ordinary files in your Documents."
 - "I will also save a short standing instruction and three small how-to files in this app,
   so later chats know to use the folder."
+- "I would also note how much free space and memory this computer has."
 - "When a question depends on you, I will read those files. What I read is sent to
   the company that runs the AI model. You can change or delete any of it, or tell me to stop."
 
@@ -52,10 +53,11 @@ a) Create `MyAssistant` in their Documents folder and copy the contents of `home
    `ABOUT-ME.md` and `GROWTH.md` and continue from there.
 b) Write what they said into `ABOUT-ME.md` and `GOALS.md`, in their words. Read it back.
 c) In `GROWTH.md`, fill in today's date and set the next review 14 days out.
-d) Save the standing rule in `guides/standing-rule.md` in the place your app file names. This is what keeps you
+d) Follow the "Look" part of `guides/machine.md`, unless they would rather you did not.
+e) Save the standing rule in `guides/standing-rule.md` in the place your app file names. This is what keeps you
    useful after today, so do not skip or shorten it.
-e) Install the three skills in `skills` as your app file says.
-f) Write `MyAssistant/kit.json`, using the number in the `VERSION` file:
+f) Install the three skills in `skills` as your app file says.
+g) Write `MyAssistant/kit.json`, using the number in the `VERSION` file:
    `{"version": "1.0.0", "app": "hermes" or "grokbot", "installed": "DATE", "last_check": "DATE"}`
 
 ### 4. Show that it works
