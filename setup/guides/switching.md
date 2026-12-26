@@ -14,5 +14,5 @@ model. Then ask: `What am I working on?`
   added there; schedules have to be set up again.
 
 ## New computer
-Move the MyAssistant folder. For Hermes also run `/backup export` on the old computer and
-`/backup import` on the new one. Then update the folder path in the standing rule.
+Move the MyAssistant folder. For Hermes also run `hermes backup` on the old computer and
+`hermes import FILE` on the new one. Then update the folder path in the standing rule.

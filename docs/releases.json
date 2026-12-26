@@ -1,5 +1,5 @@
 {
- "latest": "1.1.0",
+ "latest": "1.2.0",
  "releases": [
   {
    "version": "1.0.0",
@@ -46,6 +46,34 @@
     "guides/standing-rule.md": "311f87d3af8beb5788a19394faf1ee7aa27ee7bc1294eb2841ef479e17bb4bde",
     "guides/switching.md": "9de018de8ff05ca301af6cab8dd091d6468689ad330bdca54469da77e9525beb",
     "guides/troubleshooting.md": "c7dc5ee29887a8bbb60d4904ddb7f008b3b12a250ae2aef5856d4bd04d5a6d78",
+    "guides/updating.md": "658b6ff787fb306ce9686891c27f3af2b07e0fa2e1cbf655d1f6f1a3f8aff5ef",
+    "skills/grow/SKILL.md": "cbc68814a5f7441a1f116b2743d1394425c3584613e21ad5fc056899ea9f7a44",
+    "skills/personal-record/SKILL.md": "5963da85e3100b097790225e2750b020879ef09284791a2d0d4369e8f509d3d8",
+    "skills/tidy-up/SKILL.md": "a24b12fe529297ac8600df5390aaf1e5b3a3d5c46d69a16ff42e9276e19b0b73"
+   }
+  },
+  {
+   "version": "1.2.0",
+   "date": "2026-12-26",
+   "summary": "Helps you back up and get things back, and offers phone access when you would use it.",
+   "security": false,
+   "removed": [],
+   "notes": "updates/1.2.0.md",
+   "zip": "versions/homegrown-setup-1.2.0.zip",
+   "files": {
+    "apps/grokbot.md": "62e061d60284183d0eb8617878259a326db453c3c4fc74ed95e992be8ee4fdd0",
+    "apps/hermes.md": "5cf5677a53fe7b6d4a3b36b0801b77dcb1845de75d72b8bc5254f912d62fa893",
+    "guides/backfill.md": "036cf260a601ca466925606375feb87b55f248f858a331b8b849b146f0327086",
+    "guides/backup.md": "2328b3e83f220b34cacb113c8efd0d334ba718984f48eec8efa2228ff7b43178",
+    "guides/checkin.md": "d86530576cd96b9e9f64f71135025bf494f7e1d0799da808b4114a290f56d00b",
+    "guides/interview.md": "d834c72efad82c891230c9e155b90da821cff4a83e19f9352acb77cee5bb537a",
+    "guides/machine.md": "faa9ff199a43f1b74c8c2b437246a59aea683cc0cc30377dd623d8e0fdb4f0de",
+    "guides/options.md": "c9ff6b824aee518d6d0253276974ee62dcc508ec3b7d04d57454cd67040d585f",
+    "guides/phone.md": "50026a7e7882edd8606a4a353888a17b40c3683bd4e3a34ff7713e52a5cc8191",
+    "guides/specialists.md": "2144fb665151de506a3f4aa40870def3ec24d05f7e695ab3c77360b0bc0d4db0",
+    "guides/standing-rule.md": "311f87d3af8beb5788a19394faf1ee7aa27ee7bc1294eb2841ef479e17bb4bde",
+    "guides/switching.md": "3dfab16546d7585f6b3fe4d2dd0b9201b7c7aeb2e1c940899e5327d4f45085f7",
+    "guides/troubleshooting.md": "5e55d861247a57c946e7b7e14ca2d1e6ee6c7a88663cefdc8fc5ce3b4a7bfb6e",
     "guides/updating.md": "658b6ff787fb306ce9686891c27f3af2b07e0fa2e1cbf655d1f6f1a3f8aff5ef",
     "skills/grow/SKILL.md": "cbc68814a5f7441a1f116b2743d1394425c3584613e21ad5fc056899ea9f7a44",
     "skills/personal-record/SKILL.md": "5963da85e3100b097790225e2750b020879ef09284791a2d0d4369e8f509d3d8",

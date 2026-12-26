@@ -21,4 +21,4 @@ reach only when they allow it.
 - **Fresh conversation:** if you cannot start a new chat, the memory check still works:
   they add a line to GOALS.md that they never told you, and you read the file to answer.
 - **Sharing:** never share this configured Bot as a template; it points at their record.
-- **Backup:** copy `MyAssistant` on their computer.
+- **Backup and phone:** see `guides/backup.md` and `guides/phone.md`.

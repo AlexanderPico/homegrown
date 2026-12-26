@@ -9,6 +9,8 @@ Explain in plain words what happened and the one next step.
   Then start a fresh conversation.
 - **Grok Bot cannot see the folder:** their computer must be on, with the app open, and the
   request allowed.
+- **Lost a file or computer:** see backup.md.
+- **Phone gets no answer:** the computer must be on, awake and signed in.
 - **Reminder did not run:** for Hermes, the computer was probably asleep or off.
 - **Too many suggestions:** set GROWTH.md to quiet.
 - **Anything else:** say what you saw. Do not guess.

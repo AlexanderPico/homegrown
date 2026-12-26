@@ -1,7 +1,7 @@
 # This computer
 
-Filled in only with a yes. Used to avoid running out of space and to judge what this
-computer can handle.
+Space and memory are filled in only with a yes. The assistant also notes backups and
+phone access here.
 
 - Looked: (date)
 - Computer and system:
@@ -9,3 +9,5 @@ computer can handle.
 - Disk: total, free
 - Graphics memory (Windows or Linux with a graphics card):
 - Local AI: not considered
+- Backup: (what, where, last copy, last restore test)
+- Phone access: none

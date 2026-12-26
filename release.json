@@ -1,7 +1,7 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "date": "2026-12-26",
- "summary": "Keeps an eye on disk space and memory, and only raises local AI when it would actually help. Asks before looking.",
+ "summary": "Helps you back up and get things back, and offers phone access when you would use it.",
  "security": false,
  "removed": []
 }

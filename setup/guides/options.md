@@ -5,7 +5,8 @@ what it needs access to, and how to undo it.
 
 | Option | Signal | Not before | What it needs |
 |---|---|---|---|
-| Back up the folder | Anything worth keeping is in it | first week | A drive or sync service they choose |
+| Back up (backup.md) | The folder holds something they would miss | third day | A drive or sync service they choose |
+| Use it from a phone (phone.md) | They mention being away or on their phone | first week | A phone app; computer left on |
 | Note for a project or person | It came up in three conversations | any time | Nothing new |
 | Save a skill | Same task done the same way two or three times | any time | Nothing new |
 | Bring in a document | They keep retyping the same background | third day | Reading the files they name |

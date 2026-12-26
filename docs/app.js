@@ -54,7 +54,7 @@ const HERMES = {
   mac: `<p>${btn('https://hermesagent.com/download/mac', 'Download Hermes for Mac')}</p>
     <p>The download is large (close to 900 MB). Open it, drag <strong>Hermes Agent</strong> into Applications, then open it from there. Needs macOS 13 or newer.</p>`,
   win: `<p>${btn('https://apps.microsoft.com/detail/9PMXK8CZC7KR', 'Get Hermes from the Microsoft Store')}</p>
-    <p><a href="https://hermes-assets.nousresearch.com/releases/win32/stable/stable.appinstaller">Or download the installer directly</a>. Then open Hermes from the Start menu.</p>`,
+    <p><a href="https://hermes-assets.nousresearch.com/releases/win32/stable/stable.appinstaller">Or use the direct installer</a>; either way it fetches about 3 GB. Then open Hermes from the Start menu.</p>`,
   linux: `<p>There is no one-click download for Linux yet. Open a terminal and run:</p>
     ${copy('curl -fsSL https://hermesagent.com/install.sh | bash')}
     <p>Then run <code>hermes desktop</code> for the app window.</p>`
@@ -62,7 +62,7 @@ const HERMES = {
 
 const CLAUDE_INSTALL = os => os === 'win'
   ? '<p>Open <strong>PowerShell</strong> from the Start menu, paste this and press Enter:</p>' + copy('irm https://claude.ai/install.ps1 | iex')
-  : '<p>Open <strong>Terminal</strong> (on a Mac, search for it with Spotlight), paste this and press Return:</p>' + copy('curl -fsSL https://claude.ai/install.sh | bash');
+  : `<p>Open <strong>Terminal</strong>${os === 'mac' ? ' (search for it with Spotlight)' : ''}, paste this and press Enter:</p>` + copy('curl -fsSL https://claude.ai/install.sh | bash');
 
 const claude = os => `<p>Your Claude Pro or Max plan can power Hermes, within your plan's usage limits. You do not need an API key. In Claude's settings on the web, check that <strong>extra usage</strong> is off if you do not want charges beyond your plan.</p>
   <p class="warn">Anthropic has changed its rules for outside apps more than once, and some people have had requests refused. If that happens, your files are unaffected and you can switch.</p>
@@ -112,7 +112,7 @@ const FIND_SPACE = {
 
 function space(a) {
   const need = a.app === 'hermes'
-    ? `<p><strong>Have at least 10 GB free; 20 GB or more is comfortable.</strong> On a Mac, Hermes is a 0.9 GB download and takes about 2.4 GB installed, and it adds more as you use it.</p>
+    ? `<p><strong>We suggest at least 20 GB free; 40 GB or more is comfortable.</strong> Hermes is a download of about 1 to 3 GB, takes several GB once installed, and grows with updates and use.</p>
        <p>Your own notes stay small. Chat history and imported material grow with use, and very heavy use can reach tens of GB. Running AI on your own computer, which is optional and later, needs much more.</p>`
     : `<p>Grok Bot does its work in the cloud, so it needs much less room than Hermes. We have not measured the app. Keep a few GB free.</p>`;
   return `<p>${FIND_SPACE[a.os]}</p>${need}<p><small>These are estimates. The assistant can keep watch on space for you, if you let it.</small></p>`;
@@ -142,7 +142,8 @@ function steps(a) {
     ...start,
     ['That is enough for day one', `<p>The first session is about ten minutes: a short chat, one real piece of help, then an offer to remember it. No imports, calendar or email.</p>
       <p>To check the memory, add a line to <code>MyAssistant/GOALS.md</code> yourself, start a fresh chat and ask:</p>${copy('What am I working on?')}
-      <p>Later, it suggests things when they look useful for how you actually use it. You can say "not now", "never", or "just be my calendar helper". Say "update" any time to get the latest version of the setup.</p>`]
+      <p>Later, it suggests things when they look useful for how you actually use it. You can say "not now", "never", or "just be my calendar helper". Say "update" any time to get the latest version of the setup.</p>
+      <p>In the coming days it can help you back up your folder, and later use the assistant from your phone if you want that.</p>`]
   ];
 }
 
