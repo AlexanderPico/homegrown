@@ -54,5 +54,14 @@ write_zip(docs / "versions" / f"homegrown-setup-{version}.zip")
 entry = dict(meta, notes=f"updates/{version}.md", zip=f"versions/homegrown-setup-{version}.zip", files=hashes)
 releases = [r for r in index["releases"] if r["version"] != version] + [entry]
 releases.sort(key=lambda r: tuple(map(int, r["version"].split("."))))
-index_path.write_text(json.dumps({"latest": releases[-1]["version"], "releases": releases}, indent=1) + "\n")
+new = {"latest": releases[-1]["version"], "releases": releases}
+# retire.json marks the project finished: installed copies disconnect and apply nothing more.
+retire = root / "retire.json"
+if retire.exists():
+    final = json.loads(retire.read_text())
+    if not (final.get("date") and final.get("reason")):
+        sys.exit("retire.json needs a date and a reason")
+    new["final"] = {"date": final["date"], "reason": final["reason"]}
+    print("RETIRED: installed copies will disconnect")
+index_path.write_text(json.dumps(new, indent=1) + "\n")
 print(f"{version}: {len(files)} files, {len(hashes)} kit files")

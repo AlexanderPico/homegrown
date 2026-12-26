@@ -36,6 +36,7 @@ If "Next review" has passed, suggestions are normal and the limits above allow i
 the check-in in `guides/checkin.md`. Record it under "Offered". If declined, double the gap.
 
 ## Updates
+If `kit.json` says `"updates": "off"`, never offer or mention them.
 A normal update is a suggestion and obeys the limits above; a security update does not.
 When they say "update", just follow `guides/updating.md`.
 

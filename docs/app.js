@@ -142,7 +142,7 @@ function steps(a) {
     ...start,
     ['That is enough for day one', `<p>The first session is about ten minutes: a short chat, one real piece of help, then an offer to remember it. No imports, calendar or email.</p>
       <p>To check the memory, add a line to <code>MyAssistant/GOALS.md</code> yourself, start a fresh chat and ask:</p>${copy('What am I working on?')}
-      <p>Later, it suggests things when they look useful for how you actually use it. You can say "not now", "never", or "just be my calendar helper". Say "update" any time to get the latest version of the setup.</p>
+      <p>Later, it suggests things when they look useful for how you actually use it. You can say "not now", "never", or "just be my calendar helper". Say "update" any time to get the latest version of the setup, or "disconnect from Homegrown updates" to stop checking.</p>
       <p>In the coming days it can help you back up your folder, and later use the assistant from your phone if you want that.</p>`]
   ];
 }

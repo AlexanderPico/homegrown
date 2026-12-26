@@ -23,6 +23,10 @@ Say "update" to your assistant. It also checks about once a week and asks before
 anything. It works out which version you have, applies each step up to the latest, keeps a
 backup, and leaves your own notes alone.
 
+To stop all checks, say "disconnect from Homegrown updates". Your files and assistant keep
+working, but you get no more fixes. It also disconnects by itself if this project is retired
+or its site stays unreachable for months.
+
 ## What stays on your computer, and what does not
 Your folder lives on your computer. If the place you keep it syncs to a cloud service, that company gets a
 copy too; the assistant checks and tells you. Anything the assistant reads is sent to the company that

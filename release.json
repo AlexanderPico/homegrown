@@ -1,7 +1,7 @@
 {
- "version": "1.3.0",
+ "version": "1.4.0",
  "date": "2026-12-26",
- "summary": "Safer with outside material: asks before saving what it reads, checks whether your folder syncs to the cloud, finishes a half-done setup, and helps you remove it all.",
- "security": true,
+ "summary": "You can disconnect from updates at any time, and the setup disconnects by itself if the project is retired or its site disappears.",
+ "security": false,
  "removed": []
 }

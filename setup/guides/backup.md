@@ -30,7 +30,9 @@ output for "incomplete" or skipped files, and check the file opens as a ZIP; tha
 is readable, not that everything is in it. Write the date in MACHINE.md. Never say "you are backed up" without having seen it.
 
 ## Recovery
-Do not overwrite anything until you have copied what is there now.
+Do not overwrite anything until you have copied what is there now. A restored or recreated
+`kit.json` never turns updates on: if you do not know the earlier setting, write
+`"updates": "off"` and ask them.
 - **A file deleted or damaged:** restore that file from the backup or the service's version
   history, or from `kit-backup` after a bad update.
 - **New or wiped computer:** install the app and restore MyAssistant. To restore the app

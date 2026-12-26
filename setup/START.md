@@ -29,6 +29,9 @@ another app, the kit files may be old: show any kit files they changed and ask, 
 replace `guides`, `APP.md`, the three skills and the standing rule block with the ones from
 this download, and update `kit.json`. Otherwise add only what is missing. Never save the
 standing rule twice.
+If `kit.json` says `"updates": "off"`, keep it off: running setup again is not a request to
+reconnect. If an earlier setup's `kit.json` is missing or has no `updates` entry, ask before
+writing `"on"`; without a yes, write `"off"`.
 
 ## The first session (aim for ten minutes)
 
@@ -69,8 +72,9 @@ b) Create `MyAssistant` there and copy the contents of `home` into it. Copy `gui
    `MyAssistant/guides` and the matching `apps` file to `MyAssistant/APP.md`. Never
    overwrite an existing file.
 c) Write `MyAssistant/kit.json` now, using the number in the `VERSION` file:
-   `{"version": "1.0.0", "app": "hermes" or "grokbot", "setup": "in progress",
-   "installed": "DATE", "last_check": "DATE"}`
+   `{"version": "1.4.0", "app": "hermes" or "grokbot", "setup": "in progress",
+   "installed": "DATE", "last_check": "DATE", "last_success": "DATE",
+   "updates": "on", "failed_checks": 0}`
 d) Save the standing rule in `guides/standing-rule.md` in the place your app file names.
    This is what keeps you useful after today, so do not skip or shorten it.
 e) Write what they said into `ABOUT-ME.md` and `GOALS.md`, in their words. Read it back.

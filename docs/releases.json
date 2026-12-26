@@ -1,5 +1,5 @@
 {
- "latest": "1.3.0",
+ "latest": "1.4.0",
  "releases": [
   {
    "version": "1.0.0",
@@ -105,6 +105,35 @@
     "guides/troubleshooting.md": "5e55d861247a57c946e7b7e14ca2d1e6ee6c7a88663cefdc8fc5ce3b4a7bfb6e",
     "guides/updating.md": "7629cd8379e17c95eecbf66dc1cad80254effae56879bde2d8928da87fd9a9e5",
     "skills/grow/SKILL.md": "cbc68814a5f7441a1f116b2743d1394425c3584613e21ad5fc056899ea9f7a44",
+    "skills/personal-record/SKILL.md": "5fce8a7588ee9ec97c8598cf91a35207f9926be74907aa496e1d56b418458ca0",
+    "skills/tidy-up/SKILL.md": "a24b12fe529297ac8600df5390aaf1e5b3a3d5c46d69a16ff42e9276e19b0b73"
+   }
+  },
+  {
+   "version": "1.4.0",
+   "date": "2026-12-26",
+   "summary": "You can disconnect from updates at any time, and the setup disconnects by itself if the project is retired or its site disappears.",
+   "security": false,
+   "removed": [],
+   "notes": "updates/1.4.0.md",
+   "zip": "versions/homegrown-setup-1.4.0.zip",
+   "files": {
+    "apps/grokbot.md": "d1362574a4e85bb482cdb7268d3362ac714d18c208dda21306b5c7a5f2dae293",
+    "apps/hermes.md": "5406b5c346375f9854902d418c7f1d0a035cf13c0fa7ae66e0ba27247e09e71e",
+    "guides/backfill.md": "036cf260a601ca466925606375feb87b55f248f858a331b8b849b146f0327086",
+    "guides/backup.md": "424d21c0ba18915772113e1884207c54715c434b4a270b2ae5f1488643d14ada",
+    "guides/checkin.md": "d86530576cd96b9e9f64f71135025bf494f7e1d0799da808b4114a290f56d00b",
+    "guides/interview.md": "d834c72efad82c891230c9e155b90da821cff4a83e19f9352acb77cee5bb537a",
+    "guides/leaving.md": "0592d8619447e37e3adf4a2148bd53261928fb8364feb75c1f8d6948627ae08d",
+    "guides/machine.md": "faa9ff199a43f1b74c8c2b437246a59aea683cc0cc30377dd623d8e0fdb4f0de",
+    "guides/options.md": "c9ff6b824aee518d6d0253276974ee62dcc508ec3b7d04d57454cd67040d585f",
+    "guides/phone.md": "50026a7e7882edd8606a4a353888a17b40c3683bd4e3a34ff7713e52a5cc8191",
+    "guides/specialists.md": "2144fb665151de506a3f4aa40870def3ec24d05f7e695ab3c77360b0bc0d4db0",
+    "guides/standing-rule.md": "833e961f191c8d8b831370a226809397caf904bce609d522fccf00df7c5d91b1",
+    "guides/switching.md": "3dfab16546d7585f6b3fe4d2dd0b9201b7c7aeb2e1c940899e5327d4f45085f7",
+    "guides/troubleshooting.md": "5e55d861247a57c946e7b7e14ca2d1e6ee6c7a88663cefdc8fc5ce3b4a7bfb6e",
+    "guides/updating.md": "bf14d772f755f588eb9b51d18834bfd3a837be661f8f33de2476cba0cd28c25c",
+    "skills/grow/SKILL.md": "f8094eb746acb79cb4bfdadfec40a8cdd46aae3134a69100f10c652ce912e919",
     "skills/personal-record/SKILL.md": "5fce8a7588ee9ec97c8598cf91a35207f9926be74907aa496e1d56b418458ca0",
     "skills/tidy-up/SKILL.md": "a24b12fe529297ac8600df5390aaf1e5b3a3d5c46d69a16ff42e9276e19b0b73"
    }
