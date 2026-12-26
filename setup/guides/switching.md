@@ -1,12 +1,18 @@
-# Changing subscription or computer
+# Changing subscription, app or computer
+
+Your record is the MyAssistant folder on your computer. It moves with you.
 
 ## New subscription
-The folder, skills and settings stay on this computer. In Hermes, connect the new account
-and pick its model. Then start a new chat and ask: `What am I working on?` If the answer
-matches GOALS.md, you are done.
+In Hermes, connect the new account and pick its model. In Grok Bot, the app chooses the
+model. Then ask: `What am I working on?`
+
+## New app
+- **Grok Bot to Hermes:** install Hermes and run `hermes migrate grok-bot`, which brings
+  over Bots, skills and routines. Then run setup again with START.md; it keeps your files.
+  Turn off the old routines so they do not run twice.
+- **Hermes to Grok Bot:** run setup again with START.md in Grok Bot. Skills and the rule are
+  added there; schedules have to be set up again.
 
 ## New computer
-Install Hermes on the new computer, then move two things: the MyAssistant folder, and a
-Hermes backup file (made with `/backup export`). On the new computer, load it with
-`/backup import`. Then update the folder path inside the homegrown block in SOUL.md if it
-changed, and check with `What am I working on?`
+Move the MyAssistant folder. For Hermes also run `/backup export` on the old computer and
+`/backup import` on the new one. Then update the folder path in the standing rule.

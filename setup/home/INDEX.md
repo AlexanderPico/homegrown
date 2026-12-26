@@ -1,12 +1,18 @@
 # Index
 
-The assistant reads this first. Keep it short: one line per file, saying when to open it.
+The assistant reads this first. One line per file, saying when to open it.
 
 | File | Open it when |
 |---|---|
 | ABOUT-ME.md | Anything depends on who I am or how I like things |
 | GOALS.md | Planning, priorities, advice, "what should I do" |
 | DECISIONS.md | A choice comes up that may have been made before |
+| GROWTH.md | Recording a repeated task, suggesting something, or a review is due |
+| BACKFILL.md | Bringing in past material, or choosing what to bring in next |
 | SOURCES.md | Looking for where something about me came from |
+| APP.md | Saving a rule or skill, scheduling, or adding a specialist |
 | notes/ | A project, person or topic has its own note |
-| guides/ | Setting up, importing, tidying, switching or fixing |
+| guides/options.md | Deciding what could help next |
+| guides/checkin.md | Doing a review |
+| guides/specialists.md | One job might deserve its own assistant |
+| guides/switching.md, guides/troubleshooting.md | Changing subscription or app, or something broke |

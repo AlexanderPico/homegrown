@@ -1,82 +1,171 @@
-const DOCS = 'https://hermesagent.com/docs';
+const REPO = 'https://github.com/AlexanderPico/homegrown';
 const btn = (href, text, extra = '') => `<a class="btn" href="${href}" ${extra}>${text}</a>`;
 const copy = text => `<pre>${text}</pre><button type="button" class="btn copy">Copy</button>`;
 
-const OS = {
-  mac: {
-    folder: 'your Downloads folder',
-    install: `<p>${btn('https://hermesagent.com/download/mac', 'Download Hermes for Mac')}</p>
-      <p>The download is large (close to 900 MB). Open it, drag <strong>Hermes Agent</strong> into Applications, then open it from there.</p>
-      <p><small>To check your chip: Apple menu, then About This Mac. It should say Apple M1, M2 or similar.</small></p>`,
-    unzip: 'Double-click the downloaded file if your Mac has not already unpacked it.',
-    perm: '<p><small>Your Mac may ask to let Hermes use Downloads and Documents; allow those. If you said no earlier: System Settings, Privacy &amp; Security, Files and Folders. It does not need Full Disk Access.</small></p>'
+// Each question has one recommended answer (rec) and the reason shown on its badge.
+const QUESTIONS = {
+  os: {
+    title: '1. Your computer',
+    rec: 'mac',
+    why: () => 'It is what the author uses, so it is the path we know best. Use the computer you already have.',
+    options: () => [
+      ['mac', 'Mac, Apple chip', 'M1 or newer'],
+      ['intel', 'Mac, Intel', 'older Macs'],
+      ['win', 'Windows 11', '22H2 or newer'],
+      ['oldwin', 'Older Windows', 'Windows 10 and earlier'],
+      ['linux', 'Linux', 'uses the terminal'],
+      ['other', 'Something else', 'tablet, phone, not sure']
+    ]
   },
-  win: {
-    folder: 'your Downloads folder',
-    install: `<p>${btn('https://apps.microsoft.com/detail/9PMXK8CZC7KR', 'Get Hermes from the Microsoft Store')}</p>
-      <p><a href="https://hermes-assets.nousresearch.com/releases/win32/stable/stable.appinstaller">Or download the installer directly</a>. Then open Hermes from the Start menu.</p>`,
-    unzip: 'Right-click the downloaded file and choose <strong>Extract All</strong>.'
+  app: {
+    title: '2. The assistant app',
+    rec: 'hermes',
+    why: a => a.os === 'intel' || a.os === 'oldwin'
+      ? 'Hermes Desktop does not support this computer, so Grok Bot is the better try here.'
+      : 'It runs on your own computer, is free and open source, and lets you change AI companies without moving house.',
+    options: () => [
+      ['hermes', 'Hermes', 'Runs on your computer. You choose the AI.'],
+      ['grokbot', 'Grok Bot', 'Runs in xAI\'s cloud. Nothing to maintain; needs a Grok or X plan.']
+    ]
   },
-  linux: {
-    folder: 'your Downloads folder',
-    install: `<p>There is no one-click download for Linux yet. Open a terminal and run:</p>
-      ${copy('curl -fsSL https://hermesagent.com/install.sh | bash')}
-      <p>Then run <code>hermes desktop</code> for the app window.</p>`,
-    unzip: 'Unpack the downloaded ZIP.'
+  sub: {
+    title: '3. Your AI subscription',
+    rec: a => a.app === 'grokbot' ? 'xpremium' : 'chatgpt',
+    why: a => a.app === 'grokbot'
+      ? 'Includes Grok Bot with no account linking. Individual X Premium was $30 a month when we checked.'
+      : 'Plus is a low-priced plan, Hermes has a built-in sign-in for it, and OpenAI has welcomed ChatGPT plans in some outside agent apps.',
+    options: a => a.app === 'grokbot'
+      ? [
+          ['xpremium', 'X Premium, Super or Ultra', 'The X Subscription'],
+          ['linked', 'SuperGrok or X Premium+', 'linked to Grok Bot'],
+          ['none', 'None of these', 'or not sure']
+        ]
+      : [
+          ['chatgpt', 'ChatGPT', 'Plus or Pro'],
+          ['grok', 'Grok', 'SuperGrok or X Premium+'],
+          ['claudemax', 'Claude Max', ''],
+          ['claudepro', 'Claude Pro', ''],
+          ['none', 'None of these', 'or not sure']
+        ]
   }
 };
 
-const claude = `<p class="warn"><strong>Claude is not beginner-friendly in Hermes right now, so we suggest a different option if you have one.</strong></p>
-    <p>Signing in with a Claude subscription needs a Max plan, <em>extra usage credits bought on top of it</em>, and a terminal command. Claude Pro does not work this way. The other route is a paid-per-use Anthropic API key, billed separately. Never paste a key into a chat.</p>
-    <p><a href="${DOCS}/integrations/providers">Hermes instructions for Claude</a></p>`;
+const HERMES = {
+  mac: `<p>${btn('https://hermesagent.com/download/mac', 'Download Hermes for Mac')}</p>
+    <p>The download is large (close to 900 MB). Open it, drag <strong>Hermes Agent</strong> into Applications, then open it from there. Needs macOS 13 or newer.</p>`,
+  win: `<p>${btn('https://apps.microsoft.com/detail/9PMXK8CZC7KR', 'Get Hermes from the Microsoft Store')}</p>
+    <p><a href="https://hermes-assets.nousresearch.com/releases/win32/stable/stable.appinstaller">Or download the installer directly</a>. Then open Hermes from the Start menu.</p>`,
+  linux: `<p>There is no one-click download for Linux yet. Open a terminal and run:</p>
+    ${copy('curl -fsSL https://hermesagent.com/install.sh | bash')}
+    <p>Then run <code>hermes desktop</code> for the app window.</p>`
+};
 
-const SUB = {
+const claudeNote = `<p class="warn"><strong>Claude's rules for outside apps are unsettled.</strong> Signing in with your Claude plan needs a terminal command, Anthropic says plan sign-in is meant for its own apps, and it may charge extra or stop working.</p>`;
+
+const HERMES_SUB = {
   chatgpt: `<p class="warn"><strong>Do this first:</strong> in ChatGPT, open Settings, then Security, and turn on <strong>device code login</strong>. Without it the sign-in may fail.</p>
     <p>In Hermes, choose <strong>ChatGPT or Codex Subscription</strong> (look under <em>Other providers</em> if you don't see it). A browser page opens; enter the code Hermes shows and approve.</p>
     <p><small>If a chat fails with "model is not supported", pick a different model from the list.</small></p>`,
   grok: `<p>In Hermes, choose <strong>xAI Grok</strong> (look under <em>Other providers</em> if you don't see it). A browser page opens; sign in and approve.</p>
     <p><small>If sign-in works but chats fail with error 403, your plan level may not include this kind of access.</small></p>`,
-  claudemax: claude,
-  claudepro: claude,
+  claudemax: claudeNote + `<p>The supported route is an API key. Max plans include <a href="https://support.claude.com/en/articles/17154008">$100 of API credit each month</a>, which you claim by linking a Claude Console account (eligibility rules apply). It is separate from your normal plan limits and can run out with heavy use.</p>
+    <p>Create a key, then in Hermes open <strong>Settings</strong>, <strong>Providers</strong>, <strong>API keys</strong>, add it for Anthropic and pick a Claude model. Never paste a key into a chat.</p>`,
+  claudepro: claudeNote + `<p>Claude Pro has no included API credit. An Anthropic API key is billed separately, per use. If you have another subscription, pick that instead.</p>
+    <p>With a key: in Hermes open <strong>Settings</strong>, <strong>Providers</strong>, <strong>API keys</strong>. Never paste a key into a chat.</p>`,
   none: `<p>Hermes offers its own account, <strong>Nous Portal</strong>, which is the first choice on the sign-in screen (it may read <strong>Nous · free tier</strong>). There is a free allowance and paid plans. <a href="https://portal.nousresearch.com">See current plans</a>.</p>
     <p>You can switch to another subscription later and keep your files.</p>`
 };
 
-const PROMPT = folder => `Please set up my assistant. Find START.md in the "homegrown-setup" folder in ${folder} (it may be one folder deeper), read it, and follow it. I'm not technical, so explain as you go.`;
+const GROK_SUB = {
+  xpremium: `<p>Open Grok Bot, choose <strong>Sign in</strong> and finish in your browser.</p>`,
+  linked: `<p>Open Grok Bot and choose <strong>Sign in</strong>. Then add your Grok account: on the <a href="https://cursor.com/bot/onboarding">Get Started page</a> choose <strong>Link Grok Account</strong>.</p>`,
+  none: `<p>Grok Bot needs a paid plan: X Premium, Super or Ultra, or a linked SuperGrok or X Premium+. <a href="https://grok.com/pricing">See plans</a>. Without one, choose Hermes above.</p>`
+};
 
-function render() {
-  const f = new FormData(document.getElementById('pick'));
-  const os = f.get('os'), sub = f.get('sub'), el = document.getElementById('guide');
-  history.replaceState(null, '', '#' + new URLSearchParams(f).toString());
-  if (os === 'other') {
-    el.innerHTML = `<div class="step"><h2>Not covered yet</h2><p>These steps need an Apple-chip Mac, Windows 11 or Linux. <a href="https://github.com/AlexanderPico/homegrown/issues">Tell us what you have</a> (needs a GitHub account).</p></div>`;
-    return;
-  }
-  if (!os || !sub) { el.innerHTML = '<p class="hint">Choose one of each to see your steps.</p>'; return; }
-  const o = OS[os];
-  const step = (n, t, body) => `<div class="step"><h2>${n}. ${t}</h2>${body}</div>`;
-  el.innerHTML =
-    step(1, 'Install Hermes', o.install) +
-    step(2, 'Connect your AI', SUB[sub]) +
-    step(3, 'Download the setup folder', `<p>${btn('homegrown-setup.zip', 'Download setup folder', 'download')}</p><p>Leave it in ${o.folder}. ${o.unzip}</p>`) +
-    step(4, 'Ask Hermes to set you up', `<p class="warn">Anything Hermes reads can be sent to your AI company as soon as it is read. Point it only at files you are happy to share with them.</p>
-      <p>Start a new chat on this computer, paste this and send:</p>${copy(PROMPT(o.folder))}
-      <p>Hermes does <em>not</em> ask before every action. Watch what it does and press stop if it goes somewhere you did not expect.</p>${o.perm || ''}`) +
-    step(5, 'Check it remembers', `<p>When setup is done, start another new chat and ask:</p>${copy('What am I working on?')}<p>It should answer from what you told it. If not, tell it: "Read the troubleshooting guide in my MyAssistant folder."</p>`);
+const PERM = {
+  mac: '<p><small>Your Mac may ask to let the app use Downloads and Documents; allow those. If you said no earlier: System Settings, Privacy &amp; Security, Files and Folders. It does not need Full Disk Access.</small></p>'
+};
+
+function steps(a) {
+  const unzip = a.os === 'win' || a.os === 'oldwin' ? 'Right-click it and choose <strong>Extract All</strong>.'
+    : a.os === 'linux' ? 'Unpack it.' : 'Double-click it if your Mac has not already unpacked it.';
+  const zip = btn('homegrown-setup.zip', 'Download setup folder', 'download');
+  const hermes = a.app === 'hermes';
+  const install = hermes ? HERMES[a.os]
+    : `<p>${btn('https://grok.com/product/bot', 'Get Grok Bot')}</p><p>Download the app for your computer and open it.</p>`;
+  const start = hermes
+    ? [['Download the setup folder', `<p>${zip}</p><p>Leave it in your Downloads folder. ${unzip}</p>`],
+       ['Say hello', `<p class="warn">Anything the assistant reads can be sent to your AI company. Point it only at files you are happy to share.</p>
+          <p>Start a new chat, paste this and send:</p>${copy('I\'m new here and not technical. Please find START.md in the "homegrown-setup" folder in my Downloads (it may be one folder deeper), read it, and follow it.')}
+          <p>Hermes does <em>not</em> ask before every action. Press stop if it goes somewhere you did not expect.</p>${PERM[a.os] || ''}`]]
+    : [['Download the setup folder', `<p>${zip}</p><p>Keep the ZIP in your Downloads folder.</p>`],
+       ['Say hello', `<p class="warn">Grok Bot stores your conversations and uploaded files on xAI's servers. Your own folder stays on your computer, but what the Bot reads from it goes to them too.</p>
+          <p>In your first Bot's chat, attach the ZIP, paste this and send:</p>${copy('I\'m new here and not technical. Unpack the attached homegrown setup, read START.md, and follow it. My own record folder must live on my computer, not yours.')}
+          <p>When a card asks to run something on your computer, choose <strong>Allow once</strong>. "Always allow" would apply to every Bot.</p><p><small>If attaching the ZIP does not work, unpack it in Downloads and ask the Bot to read START.md there.</small></p>${PERM[a.os] || ''}`]];
+  if (!hermes && a.sub === 'none') return [['Get a plan first', GROK_SUB.none]];
+  return [
+    ['Install the app', install],
+    ['Sign in', (hermes ? HERMES_SUB : GROK_SUB)[a.sub]],
+    ...start,
+    ['That is enough for day one', `<p>The first session is about ten minutes: a short chat, one real piece of help, then an offer to remember it. No imports, calendar or email.</p>
+      <p>To check the memory, add a line to <code>MyAssistant/GOALS.md</code> yourself, start a fresh chat and ask:</p>${copy('What am I working on?')}
+      <p>Later, it suggests things when they look useful for how you actually use it. You can say "not now", "never", or "just be my calendar helper".</p>`]
+  ];
 }
 
+function blocker(a) {
+  if (a.os === 'other') return 'These steps need a Mac, Windows or Linux computer.';
+  if (a.app === 'hermes' && a.os === 'intel') return 'Hermes Desktop needs a Mac with an Apple chip. Choose <strong>Grok Bot</strong>, which supports Intel Macs.';
+  if (a.app === 'hermes' && a.os === 'oldwin') return 'Hermes Desktop needs Windows 11. You can try <strong>Grok Bot</strong>; we have not checked which Windows versions it accepts.';
+  if (a.app === 'grokbot' && a.os === 'linux') return 'Grok Bot runs on Linux, but we found nothing saying it can reach your files there. Choose <strong>Hermes</strong>.';
+  return '';
+}
+
+const form = document.getElementById('pick');
+const answers = {};
+
+function drawQuestions() {
+  form.innerHTML = Object.entries(QUESTIONS).map(([name, q]) => {
+    const opts = q.options(answers);
+    if (!opts.some(o => o[0] === answers[name])) delete answers[name];
+    const rec = typeof q.rec === 'function' ? q.rec(answers)
+      : name === 'app' && ['intel', 'oldwin'].includes(answers.os) ? 'grokbot' : q.rec;
+    return `<fieldset><legend>${q.title}</legend>` + opts.map(([v, label, note]) => `
+      <div class="opt">
+        <label><input type="radio" name="${name}" value="${v}" ${answers[name] === v ? 'checked' : ''}><span>${label}<small>${note}</small></span></label>
+        ${v === rec ? `<span class="tip"><button type="button" class="why" aria-expanded="false" aria-describedby="tip-${name}">★ Recommended: why?</button><span role="tooltip" id="tip-${name}">${q.why(answers)}</span></span>` : ''}
+      </div>`).join('') + '</fieldset>';
+  }).join('');
+}
+
+function drawGuide() {
+  const el = document.getElementById('guide');
+  const msg = answers.os && (answers.os === 'other' || answers.app) ? blocker(answers) : '';
+  if (msg) { el.innerHTML = `<div class="step"><h2>Not this combination</h2><p>${msg}</p><p><a href="${REPO}/issues">Tell us what you have</a> (needs a GitHub account).</p></div>`; return; }
+  if (!answers.os || !answers.app || !answers.sub) { el.innerHTML = '<p class="hint">Answer all three to see your steps. Not decided yet? Pick the recommended ones.</p>'; return; }
+  el.innerHTML = steps(answers).map(([t, body], i) => `<div class="step"><h2>${i + 1}. ${t}</h2>${body}</div>`).join('');
+}
+
+function render() {
+  const focused = document.activeElement?.matches?.('#pick input') ? [document.activeElement.name, document.activeElement.value] : null;
+  drawQuestions();
+  drawGuide();
+  if (focused) form.querySelector(`[name="${focused[0]}"][value="${focused[1]}"]`)?.focus({ preventScroll: true });
+  history.replaceState(null, '', '#' + new URLSearchParams(answers).toString());
+}
+
+form.addEventListener('change', e => { answers[e.target.name] = e.target.value; render(); });
+
 document.addEventListener('click', async e => {
+  const why = e.target.closest('.why');
+  document.querySelectorAll('.why').forEach(b => b.setAttribute('aria-expanded', b === why && b.getAttribute('aria-expanded') !== 'true'));
   if (!e.target.matches('.copy')) return;
   const pre = e.target.previousElementSibling;
   try { await navigator.clipboard.writeText(pre.textContent); e.target.textContent = 'Copied'; }
   catch { getSelection().selectAllChildren(pre); e.target.textContent = 'Selected: press copy'; }
   setTimeout(() => e.target.textContent = 'Copy', 2000);
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.why').forEach(b => { b.setAttribute('aria-expanded', false); b.blur(); }); });
 
-const form = document.getElementById('pick');
-for (const [k, v] of new URLSearchParams(location.hash.slice(1))) {
-  const i = [...form.elements].find(x => x.name === k && x.value === v);
-  if (i) i.checked = true;
-}
-form.addEventListener('change', render);
+for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in QUESTIONS) answers[k] = v;
 render();
